@@ -187,9 +187,14 @@ img {
   display: block;
   width: 24px;
   height: 2px;
-  background: #fff;
+  background: var(--hero-text-dark);
   border-radius: 2px;
   transition: all .35s ease;
+}
+
+/* When scrolled, keep hamburger dark (still on white/glass bg) */
+#navbar.scrolled .ham-line {
+  background: var(--hero-text-dark);
 }
 
 #hamburger.open .ham-line:nth-child(1) {
@@ -207,8 +212,9 @@ img {
 
 /* Mobile Drawer */
 .mobile-drawer {
-  background: rgba(10, 10, 26, .97);
+  background: rgba(245, 245, 255, 0.97);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(108, 99, 255, .2);
   max-height: 0;
   overflow: hidden;
@@ -217,6 +223,15 @@ img {
 
 .mobile-drawer.open {
   max-height: 500px;
+}
+
+/* Ensure nav links inside drawer are dark (readable on light drawer bg) */
+.mobile-drawer .nav-link-custom {
+  color: var(--hero-text-dark);
+}
+
+.mobile-drawer .resume-btn {
+  color: #fff !important;
 }
 
 /* HERO SECTION */
@@ -376,23 +391,23 @@ img {
 
 /* Hero Photo */
 .hero-photo-wrapper {
-  position: absolute;
-  width: 720px;
-  height: 720px;
+  position: relative;
+  width: 100%;
+  height: 92vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 160px;
-  margin-top: -320px;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: visible;
 }
 
 .hero-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  animation: fadeIn 1s ease .3s both;
-  position: relative;
+  height: 105%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  filter: drop-shadow(0 18px 35px rgba(0, 0, 0, .12));
   z-index: 2;
 }
 
@@ -696,15 +711,18 @@ img {
 
 .edu-image-wrapper {
   position: relative;
-  width: min(864px, 100%);
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
 }
 
 .edu-image {
   width: 100%;
-  aspect-ratio: 3/6;
-  margin-left: 90px;
+  aspect-ratio: 3/5;
   object-fit: cover;
   object-position: top;
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(108, 99, 255, .12);
 }
 
 /* SKILLS SECTION */
@@ -1207,6 +1225,53 @@ img {
   padding: 20px 0;
 }
 
+/* Footer utility classes (replacing Tailwind-only classes) */
+.footer-copy {
+  color: #94a3b8;
+  font-size: .88rem;
+}
+
+.footer-copy-name {
+  font-weight: 600;
+}
+
+.footer-built {
+  color: #64748b;
+  font-size: .82rem;
+}
+
+.footer-heart {
+  color: #f87171;
+}
+
+.resume-dl-icon {
+  font-size: 2rem;
+  color: var(--primary);
+  flex-shrink: 0;
+  transition: color .35s;
+}
+
+.resume-download-btn:hover .resume-dl-icon {
+  color: #fff;
+}
+
+.resume-dl-title {
+  font-weight: 700;
+  font-size: .95rem;
+  color: #fff;
+}
+
+.resume-dl-sub {
+  font-size: .75rem;
+  color: #94a3b8;
+  margin-top: 2px;
+  transition: color .35s;
+}
+
+.resume-download-btn:hover .resume-dl-sub {
+  color: rgba(255, 255, 255, .8);
+}
+
 /* BACK TO TOP */
 #back-to-top {
   position: fixed;
@@ -1319,73 +1384,111 @@ img {
   }
 }
 
-/* RESPONSIVE */
-@media(max-width:1024px) {
+/* ============================================================
+   RESPONSIVE BREAKPOINTS – Complete & Clean
+   ============================================================ */
+
+/* Large Desktop ≥1280px */
+@media (min-width: 1280px) {
+  .hero-photo-wrapper {
+    width: 800px;
+    height: 800px;
+    left: 50%;
+  }
+}
+
+/* Laptop / Desktop ≥1025px */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .hero-photo-wrapper {
+    width: 800px;
+    height: 800px;
+    left: 50%;
+  }
+}
+
+/* Tablet-landscape / Medium laptop ≤1024px */
+@media (max-width: 1024px) {
   .section-padding {
     padding: 80px 0;
   }
 
   .hero-photo-wrapper {
-    width: 680px;
-    height: 690px;
+    width: 650px;
+    left: 63%;
+  }
+
+  .edu-image-wrapper {
+    max-width: 360px;
   }
 }
 
-@media(max-width:768px) {
+@media (min-width: 992px) {
+
+  .hero-photo-wrapper {
+    justify-content: flex-end;
+    padding-right: 20px;
+  }
+
+  .hero-photo {
+    height: 670px;
+  }
+}
+
+/* Tablet ≤768px – stacked layout */
+@media (max-width: 768px) {
   .section-padding {
     padding: 60px 0;
   }
 
+  /* Hero */
   .hero-section {
-    padding-top: 80px;
+    height: auto;
+    min-height: 100svh;
+    padding-top: 90px;
+    padding-bottom: 60px;
   }
 
-  .greeting-tag {
-    font-size: 0.9rem;
-  }
-
-  .hero-name {
-    font-size: clamp(2.5rem, 4vw, 3rem);
-    font-weight: 870;
-  }
-
-  .role-prefix,
-  .role-text {
-    font-size: 1.3rem;
-    font-weight: 700;
+  .hero-text-col {
+    text-align: center;
   }
 
   .contact-chips {
-    display: inline-grid;
-    font-size: .76rem;
-  }
-
-  .hero-photo-wrapper {
-    width: 600px;
-    height: 620px;
-    margin-top: -500px;
-    margin-left: 450px;
+    justify-content: center;
   }
 
   .banner-btn {
-    gap: 10px;
+    justify-content: center;
   }
 
-  .btn-primary-custom,
-  .btn-outline-custom {
-    padding: 10px 18px;
-    font-size: .78rem;
+  .greeting-tag {
+    font-size: 0.95rem;
   }
 
+  .hero-name {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+
+  .role-cycler {
+    justify-content: center;
+    font-size: 1.15rem;
+  }
+
+  .hero-photo-wrapper {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  /* About */
   .about-stats-card {
     padding: 10px 14px;
-    gap: 12px;
+    gap: 10px;
   }
 
   .stat-number {
     font-size: 1.1rem;
   }
 
+  /* Education */
   .edu-timeline {
     padding-left: 20px;
   }
@@ -1395,12 +1498,59 @@ img {
   }
 
   .edu-image-wrapper {
-    width: min(504px, 75%);
-    margin-right: 150px;
+    max-width: 300px;
+  }
+
+  /* Footer */
+  .social-card {
+    width: 100%;
   }
 }
 
-@media(max-width:425px) {
+/* Large phone ≤576px */
+@media (max-width: 576px) {
+  .section-padding {
+    padding: 55px 0;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .hero-name {
+    font-size: clamp(1.9rem, 7vw, 2.4rem);
+  }
+
+  .hero-photo-wrapper {
+    left: 85%;
+  }
+
+  .hero-photo {
+    height: 640px;
+  }
+
+  .btn-primary-custom,
+  .btn-outline-custom {
+    padding: 11px 22px;
+    font-size: .88rem;
+  }
+
+  .edu-card {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .project-img-wrapper {
+    height: 170px;
+  }
+
+  .footer-top {
+    padding: 50px 0 30px;
+  }
+}
+
+/* Medium phone ≤425px */
+@media (max-width: 425px) {
   .section-padding {
     padding: 50px 0;
   }
@@ -1414,65 +1564,123 @@ img {
   }
 
   .hero-name {
-    font-size: 1.85rem;
+    font-size: 1.75rem;
   }
 
   .role-prefix,
   .role-text {
     font-size: 1rem;
-    font-weight: 700;
-  }
-
-  .contact-chips {
-    display: inline-grid;
-    z-index: 10;
   }
 
   .section-title {
-    font-size: 1.75rem;
+    font-size: 1.7rem;
   }
 
-  .hero-photo-wrapper {
-    width: 600px;
-    height: 620px;
-    margin-top: -511px;
-    z-index: 1;
+  .hero-photo {
+    height: 635px;
   }
 
   .banner-btn {
-    display: flex;
     flex-direction: column;
-    width: 145px;
-    font-size: 1rem;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-primary-custom,
+  .btn-outline-custom {
+    width: 100%;
+    max-width: 220px;
+    justify-content: center;
+    font-size: .85rem;
+    padding: 10px 18px;
   }
 
   .about-stats-card {
     font-size: .75rem;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .stat-number {
+    font-size: 1rem;
+  }
+
+  .edu-card {
+    flex-direction: column;
+    gap: 10px;
   }
 
   .footer-top {
     padding: 50px 0 30px;
   }
-}
 
-@media(max-width:375px) {
-  .hero-name {
-    font-size: 1.8rem;
+  .contact-chip span {
+    display: none;
   }
 
   .contact-chip {
-    padding: 5px 10px;
+    padding: 8px;
+  }
+
+  .contact-chip i {
+    font-size: 1rem;
+  }
+
+  .contact-chips {
+    gap: 8px;
   }
 }
 
-@media(max-width:320px) {
+/* Small phone ≤375px */
+@media (max-width: 375px) {
   .hero-name {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
+  }
+
+  .contact-chip {
+    padding: 6px;
+  }
+
+  .hero-photo-wrapper {
+    left: 98%;
+  }
+
+  .hero-photo {
+    height: 690px;
+  }
+
+  .about-photo-wrapper {
+    width: 100%;
+  }
+}
+
+/* Tiny phone ≤320px */
+@media (max-width: 320px) {
+  .hero-name {
+    font-size: 1.4rem;
+  }
+
+  .hero-photo-wrapper {
+    max-width: 180px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
   }
 
   .btn-primary-custom,
   .btn-outline-custom {
-    padding: 10px 18px;
-    font-size: .85rem;
+    padding: 9px 14px;
+    font-size: .8rem;
+  }
+
+  .edu-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .edu-degree {
+    font-size: .9rem;
   }
 }
