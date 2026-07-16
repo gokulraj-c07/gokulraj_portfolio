@@ -10,6 +10,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -109,6 +111,8 @@ img {
 #navbar {
   background: transparent;
   transition: all .4s ease;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 /* On hero (light bg) the nav links appear dark */
@@ -183,6 +187,27 @@ img {
 }
 
 /* Hamburger */
+#hamburger {
+  display: none;
+  /* hidden on desktop */
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+  outline: none;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  #hamburger {
+    display: flex;
+    /* show only on mobile */
+  }
+}
+
 .ham-line {
   display: block;
   width: 24px;
@@ -1423,59 +1448,57 @@ img {
 }
 
 @media (min-width: 992px) {
-
-  .hero-photo-wrapper {
-    justify-content: flex-end;
-    padding-right: 20px;
-  }
-
   .hero-photo {
     height: 670px;
   }
 }
 
-/* Tablet ≤768px – stacked layout */
+/* Tablet ≤ 768px – side-by-side maintained, adjustments only */
 @media (max-width: 768px) {
   .section-padding {
     padding: 60px 0;
   }
 
-  /* Hero */
+  /* Hero – keep side-by-side, DO NOT centre text */
   .hero-section {
     height: auto;
-    min-height: 100svh;
-    padding-top: 90px;
-    padding-bottom: 60px;
-  }
-
-  .hero-text-col {
-    text-align: center;
-  }
-
-  .contact-chips {
-    justify-content: center;
-  }
-
-  .banner-btn {
-    justify-content: center;
-  }
-
-  .greeting-tag {
-    font-size: 0.95rem;
+    min-height: auto;
+    padding-top: 100px;
   }
 
   .hero-name {
-    font-size: clamp(2rem, 8vw, 2.8rem);
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+  }
+
+  .greeting-tag {
+    font-size: 0.85rem;
   }
 
   .role-cycler {
-    justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1rem;
   }
 
   .hero-photo-wrapper {
-    max-width: 340px;
-    margin: 0 auto;
+    display: contents;
+    width: 100%;
+    max-width: 600%;
+    height: auto;
+    margin: 0;
+    overflow: hidden;
+    left: 0px;
+  }
+
+  .hero-photo {
+    width: auto;
+    height: auto;
+    max-height: 580px;
+    object-fit: contain;
+    object-position: top;
+  }
+
+  .contact-chips {
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   /* About */
@@ -1507,7 +1530,7 @@ img {
   }
 }
 
-/* Large phone ≤576px */
+/* Large phone ≤ 576px */
 @media (max-width: 576px) {
   .section-padding {
     padding: 55px 0;
@@ -1517,22 +1540,54 @@ img {
     margin-bottom: 40px;
   }
 
+  .hero-section {
+    padding-top: 70px;
+  }
+
   .hero-name {
-    font-size: clamp(1.9rem, 7vw, 2.4rem);
+    font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+  }
+
+  .greeting-tag {
+    font-size: 0.75rem;
+  }
+
+  .role-cycler {
+    font-size: 0.85rem;
   }
 
   .hero-photo-wrapper {
-    left: 85%;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    margin: 0;
   }
 
   .hero-photo {
-    height: 640px;
+    height: 290px;
+    max-height: 300px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* Hide long text in contact chips on tiny screens */
+  .contact-chip span {
+    display: none;
+  }
+
+  .contact-chip {
+    padding: 8px;
+  }
+
+  .contact-chips {
+    gap: 6px;
   }
 
   .btn-primary-custom,
   .btn-outline-custom {
-    padding: 11px 22px;
-    font-size: .88rem;
+    padding: 9px 14px;
+    font-size: .82rem;
   }
 
   .edu-card {
@@ -1549,6 +1604,7 @@ img {
   }
 }
 
+
 /* Medium phone ≤425px */
 @media (max-width: 425px) {
   .section-padding {
@@ -1556,20 +1612,20 @@ img {
   }
 
   .hero-section {
-    padding-top: 80px;
+    padding-top: 70px;
   }
 
   .greeting-tag {
-    font-size: .84rem;
+    font-size: .72rem;
   }
 
   .hero-name {
-    font-size: 1.75rem;
+    font-size: clamp(0.95rem, 3.8vw, 1.3rem);
   }
 
   .role-prefix,
   .role-text {
-    font-size: 1rem;
+    font-size: .8rem;
   }
 
   .section-title {
@@ -1577,22 +1633,13 @@ img {
   }
 
   .hero-photo {
-    height: 635px;
-  }
-
-  .banner-btn {
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+    max-height: 890px;
   }
 
   .btn-primary-custom,
   .btn-outline-custom {
-    width: 100%;
-    max-width: 220px;
-    justify-content: center;
-    font-size: .85rem;
-    padding: 10px 18px;
+    font-size: .78rem;
+    padding: 8px 10px;
   }
 
   .about-stats-card {
@@ -1613,28 +1660,12 @@ img {
   .footer-top {
     padding: 50px 0 30px;
   }
-
-  .contact-chip span {
-    display: none;
-  }
-
-  .contact-chip {
-    padding: 8px;
-  }
-
-  .contact-chip i {
-    font-size: 1rem;
-  }
-
-  .contact-chips {
-    gap: 8px;
-  }
 }
 
 /* Small phone ≤375px */
 @media (max-width: 375px) {
   .hero-name {
-    font-size: 1.55rem;
+    font-size: clamp(0.85rem, 3.5vw, 1.1rem);
   }
 
   .contact-chip {
@@ -1642,11 +1673,18 @@ img {
   }
 
   .hero-photo-wrapper {
-    left: 98%;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    margin: 0;
   }
 
   .hero-photo {
-    height: 690px;
+    height: auto;
+    max-height: 260px;
+    object-fit: cover;
+    object-position: top;
   }
 
   .about-photo-wrapper {
@@ -1661,7 +1699,8 @@ img {
   }
 
   .hero-photo-wrapper {
-    max-width: 180px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .section-title {
